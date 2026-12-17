@@ -1,0 +1,11 @@
+{
+  "sites": [
+    {
+      "name": "certificates-dev-angular",
+      "type": "html",
+      "url": "https://certificates.dev/blog?tech=angular",
+      "link_pattern": "/blog/[^/]+",
+      "enabled": true
+    }
+  ]
+}
