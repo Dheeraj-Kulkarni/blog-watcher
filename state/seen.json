@@ -1,0 +1,13 @@
+{
+  "certificates-dev-angular": [
+    "https://certificates.dev/blog/building_reusable_validators_in_angular_signal_forms",
+    "https://certificates.dev/blog/how-to-add-async-http-validators-to-angular-signal-forms",
+    "https://certificates.dev/blog/how-to-analyze-your-angular-build-output",
+    "https://certificates.dev/blog/how-to-create-nested-routes-with-angular-1",
+    "https://certificates.dev/blog/how-to-debounce-angular-signals",
+    "https://certificates.dev/blog/how-to-use-error-boundaries-in-angular",
+    "https://certificates.dev/blog/whats-new-in-angular-221",
+    "https://certificates.dev/blog/whats-new-in-angular-223",
+    "https://certificates.dev/blog/whats-the-untracked-function-angular-signals"
+  ]
+}
