@@ -50,10 +50,11 @@ It then runs every 15 minutes by itself. Scheduled runs can be delayed by
 GitHub, so this is not instant delivery. Edit `cron` in `watch.yml` to change
 the polling interval.
 
-To get a one-time digest of dated feed posts from the last 7 days, open
-**Actions > Watch blogs > Run workflow** and check **Send a digest of dated
-posts from the last 7 days**. The digest does not change the watcher's seen
-state. Articles or feed entries without publication dates are skipped.
+To get a one-time digest of up to 3 dated posts per site from the last 24 hours,
+open **Actions > Watch blogs > Run workflow** and check **Send up to 3 dated
+posts per site from the last 24 hours**. The digest does not change the
+watcher's seen state. Articles or feed entries without publication dates are
+skipped.
 
 ## Add a platform
 

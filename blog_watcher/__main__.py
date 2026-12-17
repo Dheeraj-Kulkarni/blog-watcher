@@ -4,7 +4,7 @@ Command line entry point. Run from the project folder:
     python -m blog_watcher                 check all sites and notify
     python -m blog_watcher --dry-run       show what was found; send and save nothing
     python -m blog_watcher --test-notify   send one test message
-    python -m blog_watcher --digest-days 7 send a one-time recent-post digest
+    python -m blog_watcher --digest-hours 24 send a 24-hour digest
 
 The exit code is 1 if any site or notification failed, so that GitHub marks the
 run as failed and you can see that something needs attention.
@@ -24,6 +24,7 @@ from .state import State
 ROOT = Path(__file__).resolve().parent.parent
 log = logging.getLogger("blog_watcher")
 DIGEST_MAX_CHARS = 3500
+DIGEST_MAX_PER_SITE = 3
 
 
 def _split_digest(entries: list[str], max_chars: int = DIGEST_MAX_CHARS) -> list[str]:
@@ -42,14 +43,15 @@ def _split_digest(entries: list[str], max_chars: int = DIGEST_MAX_CHARS) -> list
     return chunks
 
 
-def send_digest(sites: list, channels: list, days: int = 7,
+def send_digest(sites: list, channels: list, hours: int = 24,
+                max_per_site: int = DIGEST_MAX_PER_SITE,
                 now: datetime | None = None) -> bool:
-    """Send a one-time digest of dated feed posts without changing seen state."""
+    """Send a recent-post digest without changing seen state."""
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
     now = now.astimezone(timezone.utc)
-    cutoff = now - timedelta(days=days)
+    cutoff = now - timedelta(hours=hours)
     dated_posts = []
     failed = False
 
@@ -57,6 +59,7 @@ def send_digest(sites: list, channels: list, days: int = 7,
         try:
             posts = fetch_posts(site)
             undated = 0
+            recent_posts = []
             for post in posts:
                 published_at = post.published_at
                 if published_at is None and site.type == "html":
@@ -70,7 +73,12 @@ def send_digest(sites: list, channels: list, days: int = 7,
                 if published_at is None:
                     undated += 1
                 elif cutoff <= published_at <= now:
-                    dated_posts.append((published_at, site.name, post))
+                    recent_posts.append((published_at, site.name, post))
+            recent_posts.sort(key=lambda item: item[0], reverse=True)
+            dated_posts.extend(recent_posts[:max_per_site])
+            log.info("%s: selected %d of %d post(s) from the last %d hours",
+                     site.name, min(len(recent_posts), max_per_site),
+                     len(recent_posts), hours)
             if undated:
                 log.warning("%s: skipped %d post(s) without publication dates",
                             site.name, undated)
@@ -79,7 +87,7 @@ def send_digest(sites: list, channels: list, days: int = 7,
             failed = True
 
     if not dated_posts:
-        log.info("No dated posts found in the last %d days", days)
+        log.info("No dated posts found in the last %d hours", hours)
         return not failed
 
     dated_posts.sort(key=lambda item: item[0], reverse=True)
@@ -92,7 +100,7 @@ def send_digest(sites: list, channels: list, days: int = 7,
     log.info("Sending %d post(s) in %d digest message(s)",
              len(dated_posts), len(chunks))
     for index, chunk in enumerate(chunks, 1):
-        heading = f"Blog Watcher: last {days} days ({index}/{len(chunks)})"
+        heading = f"Blog Watcher: last {hours} hours ({index}/{len(chunks)})"
         if not send(channels, heading, chunk, ""):
             failed = True
     return not failed
@@ -135,8 +143,8 @@ def main(argv=None) -> int:
     parser.add_argument("--state", type=Path, default=ROOT / "state" / "seen.json")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--test-notify", action="store_true")
-    parser.add_argument("--digest-days", type=int,
-                        help="send a digest of dated feed posts from the last N days")
+    parser.add_argument("--digest-hours", type=int,
+                        help="send a digest of dated posts from the last N hours")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
@@ -146,11 +154,11 @@ def main(argv=None) -> int:
         return 0 if ok else 1
 
     sites = load_sites(args.config)
-    if args.digest_days is not None:
-        if args.digest_days < 1:
-            parser.error("--digest-days must be at least 1")
+    if args.digest_hours is not None:
+        if args.digest_hours < 1:
+            parser.error("--digest-hours must be at least 1")
         return 0 if send_digest(
-            sites, configured_notifiers(), args.digest_days
+            sites, configured_notifiers(), args.digest_hours
         ) else 1
 
     channels = [] if args.dry_run else configured_notifiers()

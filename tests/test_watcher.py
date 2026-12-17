@@ -15,6 +15,7 @@ from blog_watcher.state import State
 
 HTML = Site("h", "html", "https://example.com/blog", "/blog/[^/]+")
 FEED = Site("f", "feed", "https://example.com/rss")
+FEED_2 = Site("g", "feed", "https://example.com/other-rss")
 
 
 class WatcherTests(unittest.TestCase):
@@ -65,24 +66,45 @@ class WatcherTests(unittest.TestCase):
                 datetime(2026, 12, 16, 8, 30, tzinfo=timezone.utc),
             )
 
-    def test_digest_includes_recent_dated_posts_only(self):
+    def test_digest_limits_recent_posts_per_site(self):
         now = datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
-        posts = [
-            Post(
-                "https://example.com/recent",
-                "Recent",
-                now - timedelta(days=2),
-            ),
-            Post("https://example.com/old", "Old", now - timedelta(days=8)),
-            Post("https://example.com/undated", "Undated"),
-        ]
-        with patch("blog_watcher.__main__.fetch_posts", return_value=posts), \
-                patch("blog_watcher.__main__.send", return_value=True) as send:
-            self.assertTrue(send_digest([FEED], [], days=7, now=now))
+        posts_by_site = {
+            "f": [
+                Post("https://example.com/recent-1", "Recent 1",
+                     now - timedelta(hours=1)),
+                Post("https://example.com/recent-2", "Recent 2",
+                     now - timedelta(hours=2)),
+                Post("https://example.com/recent-3", "Recent 3",
+                     now - timedelta(hours=3)),
+                Post("https://example.com/recent-4", "Recent 4",
+                     now - timedelta(hours=4)),
+                Post("https://example.com/old", "Old",
+                     now - timedelta(hours=25)),
+                Post("https://example.com/undated", "Undated"),
+            ],
+            "g": [
+                Post("https://example.com/other", "Other site",
+                     now - timedelta(hours=4)),
+            ],
+        }
+        with patch(
+            "blog_watcher.__main__.fetch_posts",
+            side_effect=lambda site: posts_by_site[site.name],
+        ), patch(
+            "blog_watcher.__main__.send",
+            return_value=True,
+        ) as send:
+            self.assertTrue(
+                send_digest([FEED, FEED_2], [], hours=24, now=now)
+            )
 
         self.assertEqual(send.call_count, 1)
         message = send.call_args.args[2]
-        self.assertIn("Recent", message)
+        self.assertIn("Recent 1", message)
+        self.assertIn("Recent 2", message)
+        self.assertIn("Recent 3", message)
+        self.assertIn("Other site", message)
+        self.assertNotIn("Recent 4", message)
         self.assertNotIn("Old", message)
         self.assertNotIn("Undated", message)
 

@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       digest:
-        description: "Send a digest of dated posts from the last 7 days"
+        description: "Send up to 3 dated posts per site from the last 24 hours"
         type: boolean
         default: false
 
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m blog_watcher ${{ inputs.test && '--test-notify' || inputs.digest && '--digest-days 7' || '' }}
+      - run: python -m blog_watcher ${{ inputs.test && '--test-notify' || inputs.digest && '--digest-hours 24' || '' }}
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
