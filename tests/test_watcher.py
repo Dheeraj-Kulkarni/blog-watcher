@@ -1,4 +1,5 @@
-"""Offline tests: network calls are replaced, so nothing is downloaded or sent."""
+"""Offline tests: network calls are replaced, so nothing is downloaded
+or sent."""
 
 import tempfile
 import unittest
@@ -18,29 +19,46 @@ FEED = Site("f", "feed", "https://example.com/rss")
 
 class WatcherTests(unittest.TestCase):
     def test_html_filters_and_deduplicates(self):
-        page = ('<a href="/blog">no</a><a href="/blog/a?x=1">a</a>'
-                '<a href="/blog/a">a</a><a href="https://other.com/blog/b">no</a>')
+        page = (
+            '<a href="/blog">no</a><a href="/blog/a?x=1">a</a>'
+            '<a href="/blog/a">a</a>'
+            '<a href="https://other.com/blog/b">no</a>'
+        )
         with patch.object(http, "get_text", return_value=page):
             self.assertEqual([p.url for p in fetch_posts(HTML)],
                              ["https://example.com/blog/a"])
 
     def test_rss_and_atom(self):
-        rss = ("<rss><channel><item><title>T</title><link>https://e.com/1</link>"
-               "<pubDate>Thu, 17 Dec 2026 10:00:00 +0000</pubDate></item></channel></rss>")
-        atom = ('<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>T</title>'
-                '<link href="https://e.com/1"/><published>2026-12-17T10:00:00Z</published>'
-                '</entry></feed>')
+        rss = (
+            "<rss><channel><item><title>T</title>"
+            "<link>https://e.com/1</link>"
+            "<pubDate>Thu, 17 Dec 2026 10:00:00 +0000</pubDate>"
+            "</item></channel></rss>"
+        )
+        atom = (
+            '<feed xmlns="http://www.w3.org/2005/Atom">'
+            "<entry><title>T</title>"
+            '<link href="https://e.com/1"/>'
+            "<published>2026-12-17T10:00:00Z</published>"
+            "</entry></feed>"
+        )
         for body in (rss, atom):
             with patch.object(http, "get_text", return_value=body):
                 post = fetch_posts(FEED)[0]
-                self.assertEqual((post.url, post.title), ("https://e.com/1", "T"))
+                self.assertEqual(
+                    (post.url, post.title),
+                    ("https://e.com/1", "T"),
+                )
                 self.assertEqual(
                     post.published_at,
                     datetime(2026, 12, 17, 10, tzinfo=timezone.utc),
                 )
 
     def test_html_article_publication_date(self):
-        page = '<meta property="article:published_time" content="2026-12-16T08:30:00Z">'
+        page = (
+            '<meta property="article:published_time" '
+            'content="2026-12-16T08:30:00Z">'
+        )
         with patch.object(http, "get_text", return_value=page):
             self.assertEqual(
                 resolve_published_at(Post("https://example.com/article")),
@@ -50,7 +68,11 @@ class WatcherTests(unittest.TestCase):
     def test_digest_includes_recent_dated_posts_only(self):
         now = datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
         posts = [
-            Post("https://example.com/recent", "Recent", now - timedelta(days=2)),
+            Post(
+                "https://example.com/recent",
+                "Recent",
+                now - timedelta(days=2),
+            ),
             Post("https://example.com/old", "Old", now - timedelta(days=8)),
             Post("https://example.com/undated", "Undated"),
         ]
@@ -72,10 +94,18 @@ class WatcherTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as folder:
             state = State(Path(folder) / "seen.json")
-            with patch.object(http, "get_text", return_value='<a href="/blog/a">a</a>'):
+            with patch.object(
+                http,
+                "get_text",
+                return_value='<a href="/blog/a">a</a>',
+            ):
                 check_site(HTML, state, [lambda *m: sent.append(m)])
             self.assertEqual(sent, [])
-            with patch.object(http, "get_text", return_value='<a href="/blog/b">b</a>'):
+            with patch.object(
+                http,
+                "get_text",
+                return_value='<a href="/blog/b">b</a>',
+            ):
                 self.assertFalse(check_site(HTML, state, [broken]))
                 check_site(HTML, state, [lambda *m: sent.append(m)])
                 check_site(HTML, state, [lambda *m: sent.append(m)])
