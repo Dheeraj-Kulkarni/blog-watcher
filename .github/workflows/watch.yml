@@ -9,6 +9,10 @@ on:
         description: "Only send a test notification"
         type: boolean
         default: false
+      digest:
+        description: "Send a digest of dated posts from the last 7 days"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m blog_watcher ${{ inputs.test && '--test-notify' || '' }}
+      - run: python -m blog_watcher ${{ inputs.test && '--test-notify' || inputs.digest && '--digest-days 7' || '' }}
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

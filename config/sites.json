@@ -86,12 +86,6 @@
       "enabled": true
     },
     {
-      "name": "deepmind-blog",
-      "type": "feed",
-      "url": "https://deepmind.google/blog/rss.xml",
-      "enabled": true
-    },
-    {
       "name": "angular-blog",
       "type": "feed",
       "url": "https://blog.angular.dev/feed",

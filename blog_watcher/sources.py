@@ -17,6 +17,8 @@ SOURCE_TYPES in config.py.
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 
@@ -34,10 +36,31 @@ class Post:
     Attributes:
         url:   Permanent link. It identifies the post.
         title: Headline. Empty for html sources until resolve_title() runs.
+        published_at: Publication time when provided by the feed.
     """
 
     url: str
     title: str = ""
+    published_at: datetime | None = None
+
+
+def _parse_published_at(value: str | None) -> datetime | None:
+    """Parse common RSS and Atom date formats and return a UTC timestamp."""
+    if not value:
+        return None
+
+    value = value.strip()
+    try:
+        published_at = parsedate_to_datetime(value)
+    except (TypeError, ValueError, OverflowError):
+        try:
+            published_at = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+
+    if published_at.tzinfo is None:
+        published_at = published_at.replace(tzinfo=timezone.utc)
+    return published_at.astimezone(timezone.utc)
 
 
 class _PageParser(HTMLParser):
@@ -47,13 +70,20 @@ class _PageParser(HTMLParser):
         super().__init__()
         self.hrefs: list[str] = []
         self.title = ""
+        self.published_at = ""
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "a" and attrs.get("href"):
             self.hrefs.append(attrs["href"])
-        elif tag == "meta" and attrs.get("property", attrs.get("name")) == "og:title":
-            self.title = attrs.get("content") or ""
+        elif tag == "meta":
+            name = attrs.get("property", attrs.get("name", "")).lower()
+            if name == "og:title":
+                self.title = attrs.get("content") or ""
+            elif name in ("article:published_time", "datepublished", "date", "pubdate"):
+                self.published_at = attrs.get("content") or ""
+        elif tag == "time" and attrs.get("datetime") and not self.published_at:
+            self.published_at = attrs["datetime"]
 
 
 def _parse_page(url: str) -> _PageParser:
@@ -87,13 +117,31 @@ def fetch_feed(site: Site) -> list[Post]:
     for item in root.iter("item"):  # RSS
         link = (item.findtext("link") or "").strip()
         if link:
-            posts.append(Post(link, (item.findtext("title") or "").strip()))
+            published_at = _parse_published_at(
+                item.findtext("pubDate")
+                or item.findtext("{http://purl.org/dc/elements/1.1/}date")
+                or item.findtext("published")
+                or item.findtext("updated")
+            )
+            posts.append(Post(
+                link,
+                (item.findtext("title") or "").strip(),
+                published_at,
+            ))
 
     for entry in root.iter(f"{ATOM}entry"):  # Atom
         for link in entry.findall(f"{ATOM}link"):
             if link.get("rel", "alternate") == "alternate":
                 title = (entry.findtext(f"{ATOM}title") or "").strip()
-                posts.append(Post(urljoin(site.url, link.get("href")), title))
+                published_at = _parse_published_at(
+                    entry.findtext(f"{ATOM}published")
+                    or entry.findtext(f"{ATOM}updated")
+                )
+                posts.append(Post(
+                    urljoin(site.url, link.get("href")),
+                    title,
+                    published_at,
+                ))
                 break
 
     return posts
@@ -131,3 +179,10 @@ def resolve_title(post: Post) -> str:
         return _parse_page(post.url).title or fallback
     except OSError:
         return fallback
+
+
+def resolve_published_at(post: Post) -> datetime | None:
+    """Read an HTML article's publication metadata when a feed date is absent."""
+    if post.published_at is not None:
+        return post.published_at
+    return _parse_published_at(_parse_page(post.url).published_at)

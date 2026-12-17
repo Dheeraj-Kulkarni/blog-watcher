@@ -2,13 +2,14 @@
 
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
 from blog_watcher import http
-from blog_watcher.__main__ import check_site
+from blog_watcher.__main__ import check_site, send_digest
 from blog_watcher.config import Site
-from blog_watcher.sources import fetch_posts
+from blog_watcher.sources import Post, fetch_posts, resolve_published_at
 from blog_watcher.state import State
 
 HTML = Site("h", "html", "https://example.com/blog", "/blog/[^/]+")
@@ -24,13 +25,44 @@ class WatcherTests(unittest.TestCase):
                              ["https://example.com/blog/a"])
 
     def test_rss_and_atom(self):
-        rss = "<rss><channel><item><title>T</title><link>https://e.com/1</link></item></channel></rss>"
+        rss = ("<rss><channel><item><title>T</title><link>https://e.com/1</link>"
+               "<pubDate>Thu, 17 Dec 2026 10:00:00 +0000</pubDate></item></channel></rss>")
         atom = ('<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>T</title>'
-                '<link href="https://e.com/1"/></entry></feed>')
+                '<link href="https://e.com/1"/><published>2026-12-17T10:00:00Z</published>'
+                '</entry></feed>')
         for body in (rss, atom):
             with patch.object(http, "get_text", return_value=body):
                 post = fetch_posts(FEED)[0]
                 self.assertEqual((post.url, post.title), ("https://e.com/1", "T"))
+                self.assertEqual(
+                    post.published_at,
+                    datetime(2026, 12, 17, 10, tzinfo=timezone.utc),
+                )
+
+    def test_html_article_publication_date(self):
+        page = '<meta property="article:published_time" content="2026-12-16T08:30:00Z">'
+        with patch.object(http, "get_text", return_value=page):
+            self.assertEqual(
+                resolve_published_at(Post("https://example.com/article")),
+                datetime(2026, 12, 16, 8, 30, tzinfo=timezone.utc),
+            )
+
+    def test_digest_includes_recent_dated_posts_only(self):
+        now = datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
+        posts = [
+            Post("https://example.com/recent", "Recent", now - timedelta(days=2)),
+            Post("https://example.com/old", "Old", now - timedelta(days=8)),
+            Post("https://example.com/undated", "Undated"),
+        ]
+        with patch("blog_watcher.__main__.fetch_posts", return_value=posts), \
+                patch("blog_watcher.__main__.send", return_value=True) as send:
+            self.assertTrue(send_digest([FEED], [], days=7, now=now))
+
+        self.assertEqual(send.call_count, 1)
+        message = send.call_args.args[2]
+        self.assertIn("Recent", message)
+        self.assertNotIn("Old", message)
+        self.assertNotIn("Undated", message)
 
     def test_first_run_silent_then_retry_until_delivered(self):
         sent = []

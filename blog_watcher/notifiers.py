@@ -20,13 +20,18 @@ log = logging.getLogger(__name__)
 
 
 def _ntfy(topic, heading, title, url):
-    http.post_json("https://ntfy.sh",
-                   {"topic": topic, "title": heading, "message": title, "click": url})
+    payload = {"topic": topic, "title": heading, "message": title}
+    if url:
+        payload["click"] = url
+    http.post_json("https://ntfy.sh", payload)
 
 
 def _telegram(token, chat_id, heading, title, url):
+    text = f"{heading}\n{title}"
+    if url:
+        text += f"\n{url}"
     http.post_json(f"https://api.telegram.org/bot{token}/sendMessage",
-                   {"chat_id": chat_id, "text": f"{heading}\n{title}\n{url}"})
+                   {"chat_id": chat_id, "text": text})
 
 
 def configured_notifiers() -> list:
