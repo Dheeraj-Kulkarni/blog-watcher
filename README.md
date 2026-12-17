@@ -46,7 +46,9 @@ python -m blog_watcher
 4. Actions > Watch blogs > Run workflow, with the test box ticked.
 5. Run it again unticked to record the existing posts.
 
-It then runs hourly by itself. Edit `cron` in `watch.yml` to change that.
+It then runs every 15 minutes by itself. Scheduled runs can be delayed by
+GitHub, so this is not instant delivery. Edit `cron` in `watch.yml` to change
+the polling interval.
 
 ## Add a platform
 

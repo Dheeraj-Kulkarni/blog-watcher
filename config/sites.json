@@ -6,6 +6,36 @@
       "url": "https://certificates.dev/blog?tech=angular",
       "link_pattern": "/blog/[^/]+",
       "enabled": true
+    },
+    {
+      "name": "google-ai",
+      "type": "feed",
+      "url": "https://blog.google/technology/ai/rss/",
+      "enabled": true
+    },
+    {
+      "name": "techcrunch-ai",
+      "type": "feed",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "enabled": true
+    },
+    {
+      "name": "the-verge-ai",
+      "type": "feed",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "enabled": true
+    },
+    {
+      "name": "ars-technica",
+      "type": "feed",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "enabled": true
+    },
+    {
+      "name": "mit-technology-review",
+      "type": "feed",
+      "url": "https://www.technologyreview.com/feed/",
+      "enabled": true
     }
   ]
 }
