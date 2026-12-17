@@ -36,6 +36,96 @@
       "type": "feed",
       "url": "https://www.technologyreview.com/feed/",
       "enabled": true
+    },
+    {
+      "name": "bbc-technology",
+      "type": "feed",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "enabled": true
+    },
+    {
+      "name": "ieee-spectrum-ai",
+      "type": "feed",
+      "url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+      "enabled": true
+    },
+    {
+      "name": "science-daily-ai",
+      "type": "feed",
+      "url": "https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml",
+      "enabled": true
+    },
+    {
+      "name": "github-blog",
+      "type": "feed",
+      "url": "https://github.blog/feed/",
+      "enabled": true
+    },
+    {
+      "name": "nasa-news",
+      "type": "feed",
+      "url": "https://www.nasa.gov/feed/",
+      "enabled": true
+    },
+    {
+      "name": "cloudflare-blog",
+      "type": "feed",
+      "url": "https://blog.cloudflare.com/rss/",
+      "enabled": true
+    },
+    {
+      "name": "microsoft-research",
+      "type": "feed",
+      "url": "https://www.microsoft.com/en-us/research/feed/",
+      "enabled": true
+    },
+    {
+      "name": "nist-news",
+      "type": "feed",
+      "url": "https://www.nist.gov/news-events/news/rss.xml",
+      "enabled": true
+    },
+    {
+      "name": "deepmind-blog",
+      "type": "feed",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "enabled": true
+    },
+    {
+      "name": "angular-blog",
+      "type": "feed",
+      "url": "https://blog.angular.dev/feed",
+      "enabled": true
+    },
+    {
+      "name": "typescript-blog",
+      "type": "feed",
+      "url": "https://devblogs.microsoft.com/typescript/feed/",
+      "enabled": true
+    },
+    {
+      "name": "react-blog",
+      "type": "feed",
+      "url": "https://react.dev/rss.xml",
+      "enabled": true
+    },
+    {
+      "name": "webdev-blog",
+      "type": "feed",
+      "url": "https://web.dev/static/blog/feed.xml",
+      "enabled": true
+    },
+    {
+      "name": "chrome-developers",
+      "type": "feed",
+      "url": "https://developer.chrome.com/static/blog/feed.xml",
+      "enabled": true
+    },
+    {
+      "name": "aws-machine-learning",
+      "type": "feed",
+      "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "enabled": true
     }
   ]
 }
