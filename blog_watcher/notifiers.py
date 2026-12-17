@@ -44,11 +44,15 @@ def configured_notifiers() -> list:
     channels = []
     if topic := os.getenv("NTFY_TOPIC"):
         channels.append(partial(_ntfy, topic))
-    token, chat_id = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    token = os.getenv("TELEGRAM_BOT_TOKEN")
+    chat_id = os.getenv("TELEGRAM_CHAT_ID")
     if token and chat_id:
         channels.append(partial(_telegram, token, chat_id))
     if not channels:
-        raise RuntimeError("Set NTFY_TOPIC, or TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID")
+        raise RuntimeError(
+            "Set NTFY_TOPIC, or TELEGRAM_BOT_TOKEN "
+            "and TELEGRAM_CHAT_ID"
+        )
     return channels
 
 

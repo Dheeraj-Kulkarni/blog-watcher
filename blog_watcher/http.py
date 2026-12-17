@@ -13,7 +13,10 @@ USER_AGENT = "Mozilla/5.0 (compatible; blog-watcher/2.0)"
 
 
 def get_text(url: str) -> str:
-    """Download a URL and return its body as text. Raises OSError on failure."""
+    """Download a URL and return its body as text.
+
+    Raises OSError on failure.
+    """
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
         charset = response.headers.get_content_charset() or "utf-8"

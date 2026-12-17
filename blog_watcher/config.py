@@ -20,8 +20,8 @@ class Site:
     One platform to watch.
 
     Attributes:
-        name:         Unique id. Also the key under which seen posts are stored,
-                      so renaming a site makes it count as a new one.
+        name:         Unique id and key under which seen posts are stored.
+                      Renaming a site makes it count as a new one.
         type:         "html" for a web page, "feed" for RSS or Atom.
         url:          The listing page or feed address.
         link_pattern: (html only) Regular expression that the whole path of an
@@ -55,10 +55,14 @@ def load_sites(path: Path) -> list[Site]:
         if site.name in names:
             raise ValueError(f"Duplicate site name: {site.name}")
         if site.type not in SOURCE_TYPES:
-            raise ValueError(f"{site.name}: type must be one of {SOURCE_TYPES}")
+            raise ValueError(
+                f"{site.name}: type must be one of " f"{SOURCE_TYPES}"
+            )
         if site.type == "html":
             if not site.link_pattern:
-                raise ValueError(f"{site.name}: html sites need a link_pattern")
+                raise ValueError(
+                    f"{site.name}: html sites need a link_pattern"
+                )
             re.compile(site.link_pattern)
 
         names.add(site.name)

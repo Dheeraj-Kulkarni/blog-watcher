@@ -80,7 +80,12 @@ class _PageParser(HTMLParser):
             name = attrs.get("property", attrs.get("name", "")).lower()
             if name == "og:title":
                 self.title = attrs.get("content") or ""
-            elif name in ("article:published_time", "datepublished", "date", "pubdate"):
+            elif name in (
+                "article:published_time",
+                "datepublished",
+                "date",
+                "pubdate",
+            ):
                 self.published_at = attrs.get("content") or ""
         elif tag == "time" and attrs.get("datetime") and not self.published_at:
             self.published_at = attrs["datetime"]
@@ -174,7 +179,12 @@ def resolve_title(post: Post) -> str:
     """
     if post.title:
         return post.title
-    fallback = post.url.rstrip("/").rsplit("/", 1)[-1].replace("-", " ").replace("_", " ")
+    fallback = (
+        post.url.rstrip("/")
+        .rsplit("/", 1)[-1]
+        .replace("-", " ")
+        .replace("_", " ")
+    )
     try:
         return _parse_page(post.url).title or fallback
     except OSError:
@@ -182,7 +192,7 @@ def resolve_title(post: Post) -> str:
 
 
 def resolve_published_at(post: Post) -> datetime | None:
-    """Read an HTML article's publication metadata when a feed date is absent."""
+    """Read an article's publication metadata when a feed date is absent."""
     if post.published_at is not None:
         return post.published_at
     return _parse_published_at(_parse_page(post.url).published_at)

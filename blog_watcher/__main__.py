@@ -2,7 +2,7 @@
 Command line entry point. Run from the project folder:
 
     python -m blog_watcher                 check all sites and notify
-    python -m blog_watcher --dry-run       show what was found; send and save nothing
+    python -m blog_watcher --dry-run       show posts; do not send or save
     python -m blog_watcher --test-notify   send one test message
     python -m blog_watcher --digest-hours 24 send a 24-hour digest
 
@@ -27,7 +27,9 @@ DIGEST_MAX_CHARS = 3500
 DIGEST_MAX_PER_SITE = 3
 
 
-def _split_digest(entries: list[str], max_chars: int = DIGEST_MAX_CHARS) -> list[str]:
+def _split_digest(
+    entries: list[str], max_chars: int = DIGEST_MAX_CHARS
+) -> list[str]:
     """Split a digest into messages small enough for notification services."""
     chunks = []
     current = ""
@@ -129,7 +131,9 @@ def check_site(site, state: State, channels: list) -> bool:
 
     ok = True
     for post in reversed(new):  # listings are newest first; send oldest first
-        if send(channels, f"New post: {site.name}", resolve_title(post), post.url):
+        if send(
+            channels, f"New post: {site.name}", resolve_title(post), post.url
+        ):
             state.add(site.name, [post.url])
         else:
             ok = False
@@ -139,12 +143,19 @@ def check_site(site, state: State, channels: list) -> bool:
 def main(argv=None) -> int:
     """Parse the options, run the requested action and return the exit code."""
     parser = argparse.ArgumentParser(prog="blog_watcher")
-    parser.add_argument("--config", type=Path, default=ROOT / "config" / "sites.json")
-    parser.add_argument("--state", type=Path, default=ROOT / "state" / "seen.json")
+    parser.add_argument(
+        "--config", type=Path, default=ROOT / "config" / "sites.json"
+    )
+    parser.add_argument(
+        "--state", type=Path, default=ROOT / "state" / "seen.json"
+    )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--test-notify", action="store_true")
-    parser.add_argument("--digest-hours", type=int,
-                        help="send a digest of dated posts from the last N hours")
+    parser.add_argument(
+        "--digest-hours",
+        type=int,
+        help="send a digest of dated posts from the last N hours",
+    )
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
