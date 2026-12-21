@@ -82,11 +82,15 @@
     "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
     "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
     "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
-    "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/"
+    "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+    "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+    "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+    "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/"
   ],
   "the-verge-ai": [
     "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
     "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+    "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
     "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
     "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
     "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
@@ -101,6 +105,7 @@
     "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
     "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
     "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+    "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
     "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
     "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
     "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
@@ -108,7 +113,8 @@
     "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
     "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
     "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-    "https://www.theverge.com/tech/1059462/best-things-installer-2026"
+    "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+    "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration"
   ],
   "ars-technica": [
     "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs/",
@@ -116,6 +122,8 @@
     "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/",
     "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
     "https://arstechnica.com/cars/2026/12/caution-that-typeface-could-be-hazardous-to-your-driving/",
+    "https://arstechnica.com/cars/2026/12/divisive-styling-divine-dynamics-the-mercedes-amg-gt-55-4-door-coupe/",
+    "https://arstechnica.com/cars/2026/12/this-off-road-aston-martin-is-fernando-alonsos-new-race-car/",
     "https://arstechnica.com/culture/2026/12/a-majestic-aslan-is-front-and-center-in-new-magicians-nephew-trailer/",
     "https://arstechnica.com/culture/2026/12/r-i-p-lee-majors-remembering-our-six-million-dollar-man/",
     "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/",
@@ -131,6 +139,7 @@
     "https://arstechnica.com/gaming/2026/12/reminder-donate-to-win-swag-in-our-annual-charity-drive-sweepstakes-20/",
     "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
     "https://arstechnica.com/health/2026/12/fda-approves-unproven-blood-test-for-multiple-cancers-experts-wary/",
+    "https://arstechnica.com/health/2026/12/new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it/",
     "https://arstechnica.com/health/2026/12/texas-lawmakers-beg-trump-for-operation-warp-speed-approach-to-screwworm-surge/",
     "https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/",
     "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
@@ -141,6 +150,7 @@
     "https://arstechnica.com/science/2026/12/neanderthals-used-ocher-to-work-reindeer-hides-during-the-last-ice-age/",
     "https://arstechnica.com/science/2026/12/science-corp-is-making-a-living-brain-implant/",
     "https://arstechnica.com/science/2026/12/this-green-glowing-necklace-is-made-from-bioluminescent-wood/",
+    "https://arstechnica.com/science/2026/12/we-may-have-spotted-a-cluster-of-the-universes-first-stars/",
     "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer/",
     "https://arstechnica.com/security/2026/12/credit-card-skimmer-attacks-on-e-commerce-sites-are-back-in-a-big-way/",
     "https://arstechnica.com/security/2026/12/one-of-the-most-critical-windows-vulnerabilities-ever-keeps-getting-hammered/",
@@ -159,6 +169,7 @@
     "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
     "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/",
     "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/",
+    "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
     "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
     "https://arstechnica.com/tech-policy/2026/12/trump-aims-to-cement-lax-methane-rules-for-oil-and-gas/"
   ],
@@ -179,7 +190,9 @@
     "https://www.technologyreview.com/2026/12/17/1153912/longevity-seekers-bad-guys-flip-the-script/",
     "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research/",
     "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/",
-    "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology/"
+    "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology/",
+    "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
+    "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/"
   ],
   "bbc-technology": [
     "https://www.bbc.co.uk/iplayer/episode/m0034tjc?at_medium=RSS&at_campaign=rss",
@@ -193,6 +206,7 @@
     "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss",
     "https://www.bbc.co.uk/news/articles/c804w0xqr0dqo?at_medium=RSS&at_campaign=rss",
     "https://www.bbc.co.uk/news/articles/cjzx9lrrnwl1o?at_medium=RSS&at_campaign=rss",
+    "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
     "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
     "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
     "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_medium=RSS&at_campaign=rss",
@@ -205,6 +219,7 @@
     "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_medium=RSS&at_campaign=rss",
     "https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&at_campaign=rss",
     "https://www.bbc.co.uk/news/articles/cqe8770kw60go?at_medium=RSS&at_campaign=rss",
+    "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
     "https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&at_campaign=rss",
     "https://www.bbc.co.uk/news/articles/cr782p8756ggo?at_medium=RSS&at_campaign=rss",
     "https://www.bbc.co.uk/news/articles/crly5ke0gx7eo?at_medium=RSS&at_campaign=rss",
@@ -247,6 +262,7 @@
     "https://spectrum.ieee.org/swahili-speech-recognition",
     "https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots",
     "https://spectrum.ieee.org/tiny-ai-models-china-startup",
+    "https://spectrum.ieee.org/top-tech-policy-news-2026",
     "https://spectrum.ieee.org/typesafe-ai-hallucination-decision-models",
     "https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security",
     "https://spectrum.ieee.org/zero-trust-agentic-ai-architecture"
@@ -313,6 +329,7 @@
     "https://www.sciencedaily.com/releases/2026/12/261213004652.htm",
     "https://www.sciencedaily.com/releases/2026/12/261213004654.htm",
     "https://www.sciencedaily.com/releases/2026/12/261213035442.htm",
+    "https://www.sciencedaily.com/releases/2026/12/261215010444.htm",
     "https://www.sciencedaily.com/releases/2026/12/261215225746.htm"
   ],
   "github-blog": [
@@ -321,6 +338,7 @@
     "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
     "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
     "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+    "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
     "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
     "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
     "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
@@ -343,6 +361,7 @@
     "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
     "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
     "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/",
+    "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
     "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
     "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
     "https://science.nasa.gov/svs/eic-bioscape-tracking-biodiversity-using-nasa-satellites/",
@@ -363,6 +382,7 @@
     "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
     "https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance/",
     "https://www.nasa.gov/image-article/space-station-festivities/",
+    "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
     "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/"
   ],
   "cloudflare-blog": [
@@ -372,6 +392,7 @@
     "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
     "https://blog.cloudflare.com/crawler-waste-freshness/",
     "https://blog.cloudflare.com/freedom-on-the-net/",
+    "https://blog.cloudflare.com/global-rate-limiting/",
     "https://blog.cloudflare.com/introducing-cloud-workload-security/",
     "https://blog.cloudflare.com/new-security-audit-skill/",
     "https://blog.cloudflare.com/oidc-workers-bindings/",
@@ -519,7 +540,8 @@
     "https://developer.chrome.com/blog/mwg-technical-deep-dive?hl=en",
     "https://developer.chrome.com/blog/new-in-devtools-december-2026?hl=en",
     "https://developer.chrome.com/blog/new-in-webgpu-157-160?hl=en",
-    "https://developer.chrome.com/blog/skills-in-gemini-in-chrome?hl=en"
+    "https://developer.chrome.com/blog/skills-in-gemini-in-chrome?hl=en",
+    "https://developer.chrome.com/blog/view-transitions-mock?hl=en"
   ],
   "aws-machine-learning": [
     "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
