@@ -125,7 +125,8 @@
     "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
     "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
     "https://www.theverge.com/tech/1059462/best-things-installer-2026",
-    "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration"
+    "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+    "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
   ],
   "ars-technica": [
     "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs/",
@@ -173,6 +174,7 @@
     "https://arstechnica.com/space/2026/12/esa-member-states-approve-1-of-funding-required-for-human-spaceflight-program/",
     "https://arstechnica.com/space/2026/12/everyones-pivoting-to-military-space-except-this-deep-space-startup/",
     "https://arstechnica.com/space/2026/12/heres-the-roadmap-for-starships-first-flight-from-floridas-space-coast/",
+    "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/",
     "https://arstechnica.com/space/2026/12/private-companies-will-land-astronauts-on-the-moon-but-whos-calling-the-shots/",
     "https://arstechnica.com/space/2026/12/rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-launch-crisis/",
     "https://arstechnica.com/space/2026/12/so-many-satellites-so-few-rockets-6-ideas-to-fix-the-launch-crisis/",
@@ -211,7 +213,9 @@
     "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology/",
     "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
     "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/",
-    "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"
+    "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+    "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+    "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026/"
   ],
   "bbc-technology": [
     "https://www.bbc.co.uk/iplayer/episode/m0034tjc?at_medium=RSS&at_campaign=rss",
@@ -384,6 +388,7 @@
     "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
     "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
     "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
+    "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
     "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/",
     "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
     "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
