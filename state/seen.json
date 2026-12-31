@@ -173,6 +173,7 @@
     "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
     "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
     "https://www.theverge.com/report/1054844/agentic-shopping-bots-blockers-capitalism",
+    "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
     "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
     "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
     "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
@@ -199,6 +200,7 @@
     "https://arstechnica.com/cars/2026/12/caution-that-typeface-could-be-hazardous-to-your-driving/",
     "https://arstechnica.com/cars/2026/12/divisive-styling-divine-dynamics-the-mercedes-amg-gt-55-4-door-coupe/",
     "https://arstechnica.com/cars/2026/12/slates-sub-25k-electric-truck-goes-into-production/",
+    "https://arstechnica.com/cars/2026/12/the-best-cars-ars-technica-drove-in-2026/",
     "https://arstechnica.com/cars/2026/12/this-off-road-aston-martin-is-fernando-alonsos-new-race-car/",
     "https://arstechnica.com/culture/2026/12/a-majestic-aslan-is-front-and-center-in-new-magicians-nephew-trailer/",
     "https://arstechnica.com/culture/2026/12/avengers-doomsday-doesnt-deserve-the-hate-its-also-not-really-a-great-movie/",
@@ -233,6 +235,7 @@
     "https://arstechnica.com/health/2026/12/texas-lawmakers-beg-trump-for-operation-warp-speed-approach-to-screwworm-surge/",
     "https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/",
     "https://arstechnica.com/science/2026/12/a-spacecraft-looked-back-at-earth-to-see-how-to-spot-oceans-on-exoplanets/",
+    "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
     "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
     "https://arstechnica.com/science/2026/12/arctic-saw-record-greening-worsening-ocean-acidification-in-2026/",
     "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/",
@@ -330,7 +333,8 @@
     "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
     "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/",
     "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
-    "https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/"
+    "https://www.technologyreview.com/2026/12/30/1154540/roundtables-unveiling-the-10-breakthrough-technologies-of-2027/",
+    "https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/"
   ],
   "bbc-technology": [
     "https://www.bbc.co.uk/iplayer/episode/m0034tjc?at_medium=RSS&at_campaign=rss",
@@ -430,6 +434,7 @@
     "https://spectrum.ieee.org/top-ai-news-2026",
     "https://spectrum.ieee.org/top-tech-policy-news-2026",
     "https://spectrum.ieee.org/typesafe-ai-hallucination-decision-models",
+    "https://spectrum.ieee.org/weird-times-in-tech",
     "https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security",
     "https://spectrum.ieee.org/zero-trust-agentic-ai-architecture"
   ],
@@ -575,6 +580,7 @@
     "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
     "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
     "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+    "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
     "https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/",
     "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
     "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
@@ -810,6 +816,8 @@
     "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
     "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/",
     "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+    "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+    "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
     "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
     "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
     "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
